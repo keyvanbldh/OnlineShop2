@@ -56,7 +56,7 @@ public class ProductController {
 
     @PostMapping("/save")
     public String saveProduct(@ModelAttribute Product product) {
-        Product product1 = productService.save(product);
+        Product product1 =  productService.save(product);
         return "redirect:/products/list";
     }
 
