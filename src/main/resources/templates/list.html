@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>List of Users</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+          rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr"
+          crossorigin="anonymous">
+</head>
+<body>
+<div class="container">
+    <h3>Online User: <span class="text-success" th:text="${name}"></span> </h3>
+    <h3>User Role: <span class="text-warning" th:text="${role}"></span> </h3>
+    <h3>Users Directory</h3>
+    <hr>
+    <a th:href="@{/products/showFormForAdd}"
+       class ="btn btn-primary btn-sm mb-3">
+        Add Product
+    </a>
+    <a th:href="@{/users/login}"
+       class ="btn btn-primary btn-sm mb-3">
+        Login
+    </a>
+    <a th:href="@{/users/signup}"
+       class ="btn btn-primary btn-sm mb-3">
+        Signup
+    </a>
+    <a th:href="@{/users/increaseBalanceForm}"
+       class="btn btn-info btn-sm mb-3">
+        Increase Balance
+    </a>
+    <form th:action="@{/logout}" method="post" style="display:inline;">
+        <button type="submit" class="btn btn-warning btn-sm mb-3">Logout</button>
+    </form>
+    <table class ="table table-bordered table-striped">
+        <thead class="table-dark">
+        <tr>
+            <th>Name</th>
+            <th>Price($)</th>
+            <th>Quantity</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="tempEmployee : ${products}">
+            <td th:text="${tempEmployee.name}"/>
+            <td th:text="${tempEmployee.price}"/>
+            <td th:text="${tempEmployee.quantity}"/>
+            <td>
+                <a th:href="@{/products/showFormForUpdate(productId=${tempEmployee.id})}"
+                   class="btn btn-info btn-sm">
+                    Update
+                </a>
+                <a th:href="@{/products/delete(productId=${tempEmployee.id})}"
+                   class="btn btn-danger btn-sm"
+                   onclick ="if (!(confirm('Are You Sure?'))) return false">
+                    Delete</a>
+                <a th:href="@{/products/buy(productId=${tempEmployee.id})}"
+                   class="btn btn-primary btn-sm">
+                    Buy
+                </a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+<div class="d-flex justify-content-end mb-3">
+    <a th:href="@{/cards/showCard}" class="btn btn-danger btn-sm" style="margin-right: 120px;">
+        Show Card
+    </a>
+</div>
+</body>
+</html>

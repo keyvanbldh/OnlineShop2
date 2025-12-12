@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Increase Balance</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="container mt-5">
+    <h3>Current Balance: <span th:text="${userBalance}"></span>$</h3>
+    <hr>
+
+    <form th:action="@{/users/increaseBalance}" method="post">
+        <div class="mb-3">
+            <label for="amount" class="form-label">Enter Amount to Add:</label>
+            <input type="number" class="form-control" id="amount" name="amount" required>
+        </div>
+
+        <button type="submit" class="btn btn-success">Increase</button>
+    </form>
+</div>
+
+</body>
+</html>

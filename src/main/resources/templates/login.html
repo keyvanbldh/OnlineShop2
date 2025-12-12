@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Login</title></head>
+<body>
+<h2>Login</h2>
+<th:block th:if="${SPRING_SECURITY_LAST_EXCEPTION != null}">
+    <h3>[[${SPRING_SECURITY_LAST_EXCEPTION.message}]]</h3>
+</th:block>
+
+<form th:action="@{/login}" method="post">
+    <input type="text" name="username" placeholder="Username"/>
+    <input type="password" name="password" placeholder="Password"/>
+    <input type="submit" value="login"/>
+</form>
+<a th:href="@{/users/signup}"> Register</a>
+</body>
+</html>
